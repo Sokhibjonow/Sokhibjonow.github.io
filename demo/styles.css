@@ -382,7 +382,7 @@ main.is-switching { opacity: .25; }
 .mini:hover { border-color: var(--ink); }
 .mini__name { font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
 .mini__kind { font-size: 14px; color: var(--muted); }
-.mini__links { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; font-weight: 600; }
+.mini__links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 13px; font-weight: 600; }
 .mini__links a { color: var(--acc); }
 .mini__links a:hover { text-decoration: underline; }
 
@@ -471,6 +471,14 @@ main.is-switching { opacity: .25; }
 .service__desc { margin-top: 10px; color: var(--muted); font-size: 16px; }
 
 /* ---------------------------------------------------------- crosslink */
+.crosslink[hidden] { display: none; }
+.mini { position: relative; }
+a.mini__name { color: inherit; text-decoration: none; }
+a.mini__name::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mini__links a { position: relative; z-index: 1; }
+.mini__links .mini__more { color: var(--ink); font-weight: 600; }
+.mini:has(a.mini__name):hover { border-color: var(--acc); }
+.mini:has(a.mini__name):hover .mini__more { color: var(--acc); }
 .crosslink {
   margin-top: 88px; padding: 36px 40px; border-radius: var(--radius);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -653,7 +661,7 @@ main.is-switching { opacity: .25; }
   .section__head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 36px; }
   .services, .skills { grid-template-columns: 1fr; }
   .skill { grid-template-columns: 1fr; gap: 10px; }
-  .minis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .minis { grid-template-columns: 1fr; gap: 10px; }
   .mini { padding: 14px; }
   .feat { grid-template-columns: 1fr; }
   .cs { margin-top: 56px; }

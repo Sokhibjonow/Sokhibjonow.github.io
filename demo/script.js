@@ -256,6 +256,7 @@ const DATA = {
     more: [
       {
         name: "Pizza Cubick",
+        slug: "pizza-cubick",
         kind: "Telegram Mini App",
         desc: {
           ru: "Заказ пиццы прямо в Telegram: бот, API, мини-приложение для клиентов и админ-панель для заказов. База — PostgreSQL через Prisma.",
@@ -272,13 +273,14 @@ const DATA = {
       },
       {
         name: "SatPilot",
+        slug: "satpilot",
         kind: { ru: "AI-тренер по SAT", uz: "SAT boʻyicha AI-murabbiy", en: "AI coach for the SAT" },
         desc: {
           ru: "Диагностика из 20 вопросов, ежедневный AI-план подготовки, AI-репетитор, режим фокуса с адаптивной сложностью, прогноз балла и тепловая карта активности.",
           uz: "20 savollik diagnostika, har kunlik AI-reja, AI-repetitor, moslashuvchan qiyinlikdagi fokus rejimi, ball prognozi va faollik xaritasi.",
           en: "A 20-question diagnostic, a daily AI study plan, an AI tutor, focus mode with adaptive difficulty, score forecasting and an activity heatmap.",
         },
-        stack: ["React", "Zustand", "Anthropic API"],
+        stack: ["React", "Zustand", "Gemini API", "Vercel Edge"],
         img: "img/projects/satpilot.jpg",
         live: "https://satpilot.vercel.app",
         liveLabel: "satpilot.vercel.app",
@@ -286,36 +288,47 @@ const DATA = {
       },
       {
         name: "Edunify",
+        slug: "edunify",
         kind: { ru: "AI-платформа для образования", uz: "Taʼlim uchun AI-platforma", en: "AI platform for education" },
         desc: {
           ru: "Фронтенд MVP с поддержкой нескольких организаций и трёх языков интерфейса.",
           uz: "Bir nechta tashkilot va uch tilli interfeysni qoʻllab-quvvatlovchi MVP frontendi.",
           en: "MVP front end with multi-organization support and a three-language UI.",
         },
-        stack: ["React", "TypeScript", "React Query", "i18next"],
+        stack: ["React", "TypeScript", "React Query", "Zustand", "zod", "i18next", "Tailwind CSS"],
+        cover: {
+          label: { ru: "Edunify — кабинет учителя", uz: "Edunify — oʻqituvchi kabineti", en: "Edunify — teacher dashboard" },
+          nav: { ru: ["Модули", "Уроки", "Классы", "Посещаемость", "Оплаты"], uz: ["Modullar", "Darslar", "Sinflar", "Davomat", "Toʻlovlar"], en: ["Modules", "Lessons", "Classes", "Attendance", "Payments"] },
+        },
         repo: GH + "edunify",
       },
       {
         name: "Royal Music School",
+        slug: "royal-music",
         kind: { ru: "Лендинг музыкальной школы", uz: "Musiqa maktabi lendingi", en: "Music school landing page" },
         desc: {
           ru: "Сайт школы, где я работаю: курсы, запись на бесплатный пробный урок, два языка, тёмная и светлая тема.",
           uz: "Men ishlayotgan maktab sayti: kurslar, bepul sinov darsiga yozilish, ikki til, qorongʻi va yorugʻ mavzu.",
           en: "Website for the school I work at: courses, free trial lesson sign-up, two languages, dark and light themes.",
         },
-        stack: ["HTML", "CSS", "JavaScript"],
+        stack: ["HTML", "CSS", "JavaScript", "Vercel Serverless", "Meta Pixel"],
+        img: "img/projects/royalg.jpg",
+        liveLabel: "royalg-liart.vercel.app",
         live: "https://royalg-liart.vercel.app",
         repo: GH + "royalg",
       },
       {
         name: { ru: "3D-приглашение", uz: "3D-taklifnoma", en: "3D invitation" },
+        slug: "invitation-3d",
         kind: { ru: "Интерактивный WebGL-сайт", uz: "Interaktiv WebGL-sayt", en: "Interactive WebGL site" },
         desc: {
           ru: "Свадебная открытка, которая раскрывается в объёмную 3D-диораму. Параллакс от мыши и гироскопа.",
           uz: "Hajmli 3D-dioramaga ochiladigan toʻy taklifnomasi. Sichqoncha va giroskop parallaksi.",
           en: "A wedding invitation that unfolds into a 3D diorama. Mouse and gyroscope parallax.",
         },
-        stack: ["three.js", "React Three Fiber", "GSAP"],
+        stack: ["Next.js", "TypeScript", "three.js", "React Three Fiber", "GSAP"],
+        img: "img/projects/royaldance.jpg",
+        liveLabel: "royaldance.vercel.app",
         live: "https://royaldance.vercel.app",
         repo: GH + "royaldance",
       },
@@ -691,9 +704,10 @@ function projectCard(p, i) {
 
 const moreRow = (p) => `
   <li class="mini reveal">
-    <span class="mini__name">${esc(t(p.name))}</span>
+    ${caseOf(p) ? `<a class="mini__name" href="${detailsHref(p)}">${esc(t(p.name))}</a>` : `<span class="mini__name">${esc(t(p.name))}</span>`}
     <span class="mini__kind">${esc(t(p.kind))}</span>
     <span class="mini__links">
+      ${caseOf(p) ? `<a class="mini__more" href="${detailsHref(p)}">${ui("more.btn")} →</a>` : ""}
       ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${ui("site")} ↗</a>` : ""}
       ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
     </span>
@@ -830,7 +844,7 @@ function render() {
 function renderProject() {
   document.body.dataset.role = "dev";
   applyUI();
-  const list = DATA.dev.featured.filter((p) => caseOf(p));
+  const list = DATA.dev.featured.concat(DATA.dev.more).filter((p) => caseOf(p));
   const idx = list.findIndex((p) => p.slug === params.get("id"));
   if (idx < 0) return location.replace("index.html#work");
   const p = list[idx];
