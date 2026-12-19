@@ -908,7 +908,25 @@ function renderProject() {
         <a class="btn btn--ink" href="index.html?lang=${lang}#contact">${ui("nav.cta")} ${svg("arrow", 16, 2.4)}</a>
       </div>
     </div>`;
+  fitTitle();
   observeReveals();
+}
+
+/* shrink a long project name so its longest word fits the column */
+function fitTitle() {
+  const h = $(".ph__title");
+  if (!h) return;
+  h.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollWidth > h.clientWidth + 1 && size > 28) {
+    size -= 2;
+    h.style.fontSize = size + "px";
+  }
+}
+if (PAGE === "project") {
+  let fitTimer;
+  addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitle, 100); });
+  if (document.fonts) document.fonts.ready.then(fitTitle);
 }
 
 /* ---------------------------------------------------------- rotator */

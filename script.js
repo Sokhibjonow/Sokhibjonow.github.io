@@ -22,12 +22,38 @@ const UI = {
   "nav.exp": { ru: "Опыт", uz: "Tajriba", en: "Experience" },
   "nav.skills": { ru: "Навыки", uz: "Koʻnikmalar", en: "Skills" },
   "nav.contact": { ru: "Контакты", uz: "Aloqa", en: "Contact" },
-  "chip.open": { ru: "Открыт к предложениям", uz: "Takliflarga ochiqman", en: "Open to offers" },
+  "chip.open": { ru: "Открыт к работе и проектам", uz: "Ish va loyihalarga ochiqman", en: "Open to work & projects" },
+  "nav.cta": { ru: "Связаться", uz: "Bogʻlanish", en: "Contact me" },
+  "nav.teach": { ru: "Преподавание", uz: "Oʻqituvchilik", en: "Teaching" },
+  "case.problem": { ru: "Задача", uz: "Muammo", en: "Problem" },
+  "case.solution": { ru: "Решение", uz: "Yechim", en: "Solution" },
+  "case.features": { ru: "Возможности", uz: "Imkoniyatlar", en: "Features" },
+  "case.arch": { ru: "Архитектура", uz: "Arxitektura", en: "Architecture" },
+  "case.infra": { ru: "Инфраструктура", uz: "Infratuzilma", en: "Infrastructure" },
+  "case.stack": { ru: "Стек", uz: "Stek", en: "Stack" },
+  "more.btn": { ru: "Подробнее", uz: "Batafsil", en: "Details" },
+  back: { ru: "Все проекты", uz: "Barcha loyihalar", en: "All projects" },
+  next: { ru: "Следующий проект", uz: "Keyingi loyiha", en: "Next project" },
+  "proj.cta.title": { ru: "Нужен похожий продукт?", uz: "Shunga oʻxshash mahsulot kerakmi?", en: "Need a similar product?" },
+  "proj.cta.text": {
+    ru: "Сделаю от идеи до запуска: интерфейс, API, база данных, сервер и домен.",
+    uz: "Goʻyadan ishga tushirishgacha qilaman: interfeys, API, maʼlumotlar bazasi, server va domen.",
+    en: "I'll take it from idea to launch: UI, API, database, server and domain.",
+  },
+  "case.how": { ru: "Как устроено", uz: "Qanday tuzilgan", en: "How it works" },
+  "case.role": { ru: "Моя роль", uz: "Mening rolim", en: "My role" },
+  "teach.title": { ru: "Преподавание", uz: "Oʻqituvchilik", en: "Teaching" },
+  "teach.sub": {
+    ru: "Учу людей IT и программированию. Умение объяснять сложное просто помогает и в работе: с заказчиками, командой и документацией.",
+    uz: "Odamlarga IT va dasturlashni oʻrgataman. Murakkabni sodda tushuntira olish ishda ham yordam beradi: buyurtmachilar, jamoa va hujjatlar bilan.",
+    en: "I teach IT and programming. Explaining complex things simply helps at work too — with clients, teammates and documentation.",
+  },
+  "teach.num": { ru: "учеников обучил", uz: "oʻquvchini oʻqitganman", en: "students taught" },
   "chip.founder": { ru: "Основатель <b>codov.uz</b>", uz: "<b>codov.uz</b> asoschisi", en: "Founder of <b>codov.uz</b>" },
   "chip.loc": { ru: "Андижан, Узбекистан", uz: "Andijon, Oʻzbekiston", en: "Andijan, Uzbekistan" },
   "cta.tg": { ru: "Написать в Telegram", uz: "Telegramda yozish", en: "Message on Telegram" },
-  "cta.cv": { ru: "Резюме PDF", uz: "Rezyume PDF (rus.)", en: "CV PDF (in Russian)" },
-  sticker: { ru: "ОТКРЫТ К ПРЕДЛОЖЕНИЯМ • НАПИШИТЕ МНЕ • ", uz: "TAKLIFLARGA OCHIQMAN • MENGA YOZING • ", en: "OPEN TO WORK • LET'S TALK • OPEN TO WORK • " },
+  "cta.cv": { ru: "Скачать CV", uz: "CV yuklab olish (rus.)", en: "Download CV (in Russian)" },
+  sticker: { ru: "ОТКРЫТ К РАБОТЕ • НАПИШИТЕ МНЕ • ", uz: "ISHGA OCHIQMAN • MENGA YOZING • ", en: "OPEN TO WORK • LET'S TALK • OPEN TO WORK • " },
   "hero.pick": { ru: "Профиль", uz: "Profil", en: "Profile" },
   "hero.now": { ru: "Сейчас", uz: "Hozir", en: "Now" },
   "role.dev": { ru: "Разработчик", uz: "Dasturchi", en: "Developer" },
@@ -86,6 +112,25 @@ const NOW = [
   { org: { ru: "Университет", uz: "Universitet", en: "University" }, text: { ru: "Программная инженерия, 2 курс", uz: "Dasturiy injiniring, 2-kurs", en: "Software Engineering, year 2" }, meta: { ru: "Фергана", uz: "Fargʻona", en: "Fergana" } },
 ];
 
+/* блок «Преподавание» — общий для обоих профилей */
+const TEACH = [
+  {
+    org: "Andijan Development Center",
+    date: { ru: "с мая 2024", uz: "2024-yil maydan", en: "since May 2024" },
+    text: { ru: "Преподаю IT и математику в учебном центре.", uz: "Oʻquv markazida IT va matematikadan dars beraman.", en: "I teach IT and math at a learning center." },
+  },
+  {
+    org: "Codov",
+    date: { ru: "моя школа", uz: "oʻz maktabim", en: "my own school" },
+    text: { ru: "Веду групповые онлайн-курсы по HTML, CSS и JavaScript.", uz: "HTML, CSS va JavaScript boʻyicha guruhli onlayn kurslar olib boraman.", en: "I run group online courses in HTML, CSS and JavaScript." },
+  },
+  {
+    org: { ru: "Свои платформы", uz: "Oʻz platformalarim", en: "My own platforms" },
+    date: "Codov · Codov Edu",
+    text: { ru: "Сам делаю инструменты, на которых учатся мои ученики: автотесты, кабинеты, сертификаты.", uz: "Oʻquvchilarim oʻqiydigan vositalarni oʻzim yarataman: avtotestlar, kabinetlar, sertifikatlar.", en: "I build the tools my students learn on: autotests, dashboards, certificates." },
+  },
+];
+
 /* общие переводы для повторяющихся слов */
 const W = {
   deploy: { ru: "Деплой", uz: "Deploy", en: "Deployment" },
@@ -137,7 +182,6 @@ const DATA = {
       {
         name: "Codov",
         brand: true,
-        wide: true,
         kind: { ru: "Онлайн-школа программирования", uz: "Onlayn dasturlash maktabi", en: "Online coding school" },
         desc: {
           ru: "Мой собственный бренд: я основатель, разработчик и маркетолог. Платформа для обучения HTML, CSS и JavaScript: уроки, задания с редактором кода, автотесты и проверка работ, чат, кабинеты ученика, учителя и родителя. Узбекский и русский.",
@@ -149,11 +193,11 @@ const DATA = {
         live: "https://www.codov.uz",
         liveLabel: "codov.uz",
         repo: GH + "codov",
+        slug: "codov",
       },
       {
         name: "Codov Edu",
         brand: true,
-        wide: true,
         kind: { ru: "IT-академия с AI-ментором", uz: "AI-mentorli IT-akademiya", en: "IT academy with an AI mentor" },
         desc: {
           ru: "Вторая платформа бренда Codov: как устроены и чинятся ПК, ноутбуки и смартфоны. 6 курсов, 37 уроков, 149 практических заданий, 249 тестовых вопросов, интервальное повторение ошибок, итоговый экзамен и сертификат с QR-кодом. Три языка.",
@@ -173,6 +217,7 @@ const DATA = {
         },
         live: "https://kuaf-ai.vercel.app",
         repo: GH + "kuaf-ai",
+        slug: "codov-edu",
       },
       {
         name: "SavdoCRM",
@@ -188,6 +233,7 @@ const DATA = {
           nav: { ru: ["Заказы", "Склад", "Клиенты", "Отчёты", "Команда"], uz: ["Buyurtmalar", "Ombor", "Mijozlar", "Hisobotlar", "Jamoa"], en: ["Orders", "Inventory", "Customers", "Reports", "Team"] },
         },
         repo: GH + "crm",
+        slug: "savdocrm",
       },
       {
         name: "EduTrack",
@@ -204,9 +250,13 @@ const DATA = {
           table: true,
         },
         repo: GH + "study_crm",
+        slug: "edutrack",
       },
+    ],
+    more: [
       {
         name: "Pizza Cubick",
+        slug: "pizza-cubick",
         kind: "Telegram Mini App",
         desc: {
           ru: "Заказ пиццы прямо в Telegram: бот, API, мини-приложение для клиентов и админ-панель для заказов. База — PostgreSQL через Prisma.",
@@ -223,52 +273,62 @@ const DATA = {
       },
       {
         name: "SatPilot",
+        slug: "satpilot",
         kind: { ru: "AI-тренер по SAT", uz: "SAT boʻyicha AI-murabbiy", en: "AI coach for the SAT" },
         desc: {
           ru: "Диагностика из 20 вопросов, ежедневный AI-план подготовки, AI-репетитор, режим фокуса с адаптивной сложностью, прогноз балла и тепловая карта активности.",
           uz: "20 savollik diagnostika, har kunlik AI-reja, AI-repetitor, moslashuvchan qiyinlikdagi fokus rejimi, ball prognozi va faollik xaritasi.",
           en: "A 20-question diagnostic, a daily AI study plan, an AI tutor, focus mode with adaptive difficulty, score forecasting and an activity heatmap.",
         },
-        stack: ["React", "Zustand", "Anthropic API"],
+        stack: ["React", "Zustand", "Gemini API", "Vercel Edge"],
         img: "img/projects/satpilot.jpg",
         live: "https://satpilot.vercel.app",
         liveLabel: "satpilot.vercel.app",
         repo: GH + "satpilot",
       },
-    ],
-    more: [
       {
         name: "Edunify",
+        slug: "edunify",
         kind: { ru: "AI-платформа для образования", uz: "Taʼlim uchun AI-platforma", en: "AI platform for education" },
         desc: {
           ru: "Фронтенд MVP с поддержкой нескольких организаций и трёх языков интерфейса.",
           uz: "Bir nechta tashkilot va uch tilli interfeysni qoʻllab-quvvatlovchi MVP frontendi.",
           en: "MVP front end with multi-organization support and a three-language UI.",
         },
-        stack: ["React", "TypeScript", "React Query", "i18next"],
+        stack: ["React", "TypeScript", "React Query", "Zustand", "zod", "i18next", "Tailwind CSS"],
+        cover: {
+          label: { ru: "Edunify — кабинет учителя", uz: "Edunify — oʻqituvchi kabineti", en: "Edunify — teacher dashboard" },
+          nav: { ru: ["Модули", "Уроки", "Классы", "Посещаемость", "Оплаты"], uz: ["Modullar", "Darslar", "Sinflar", "Davomat", "Toʻlovlar"], en: ["Modules", "Lessons", "Classes", "Attendance", "Payments"] },
+        },
         repo: GH + "edunify",
       },
       {
         name: "Royal Music School",
+        slug: "royal-music",
         kind: { ru: "Лендинг музыкальной школы", uz: "Musiqa maktabi lendingi", en: "Music school landing page" },
         desc: {
           ru: "Сайт школы, где я работаю: курсы, запись на бесплатный пробный урок, два языка, тёмная и светлая тема.",
           uz: "Men ishlayotgan maktab sayti: kurslar, bepul sinov darsiga yozilish, ikki til, qorongʻi va yorugʻ mavzu.",
           en: "Website for the school I work at: courses, free trial lesson sign-up, two languages, dark and light themes.",
         },
-        stack: ["HTML", "CSS", "JavaScript"],
+        stack: ["HTML", "CSS", "JavaScript", "Vercel Serverless", "Meta Pixel"],
+        img: "img/projects/royalg.jpg",
+        liveLabel: "royalg-liart.vercel.app",
         live: "https://royalg-liart.vercel.app",
         repo: GH + "royalg",
       },
       {
         name: { ru: "3D-приглашение", uz: "3D-taklifnoma", en: "3D invitation" },
+        slug: "invitation-3d",
         kind: { ru: "Интерактивный WebGL-сайт", uz: "Interaktiv WebGL-sayt", en: "Interactive WebGL site" },
         desc: {
           ru: "Свадебная открытка, которая раскрывается в объёмную 3D-диораму. Параллакс от мыши и гироскопа.",
           uz: "Hajmli 3D-dioramaga ochiladigan toʻy taklifnomasi. Sichqoncha va giroskop parallaksi.",
           en: "A wedding invitation that unfolds into a 3D diorama. Mouse and gyroscope parallax.",
         },
-        stack: ["three.js", "React Three Fiber", "GSAP"],
+        stack: ["Next.js", "TypeScript", "three.js", "React Three Fiber", "GSAP"],
+        img: "img/projects/royaldance.jpg",
+        liveLabel: "royaldance.vercel.app",
         live: "https://royaldance.vercel.app",
         repo: GH + "royaldance",
       },
@@ -444,6 +504,7 @@ const DATA = {
         live: "https://www.codov.uz",
         liveLabel: "codov.uz",
         repo: GH + "codov",
+        slug: "codov",
       },
       {
         name: "Royal Music School",
@@ -598,40 +659,58 @@ function coverMock(p) {
     </div>`;
 }
 
-function projectCard(p, i) {
+const PAGE = document.body.dataset.page || "home";
+const caseOf = (p) => (p.slug && typeof CASES !== "undefined" ? CASES[p.slug] : null);
+const detailsHref = (p) => `project.html?id=${p.slug}&lang=${lang}`;
+
+function shotView(p) {
   const name = t(p.name);
-  const label = p.cover ? t(p.cover.label) : p.liveLabel;
-  const view = p.cover
+  return p.cover
     ? coverMock(p)
     : `<div class="screen__view"><img src="${p.img}" alt="${esc(name)}" loading="lazy" width="1200" height="${p.img.includes("codov") ? 692 : 750}"></div>`;
+}
+const screen = (p) => `
+  <div class="screen">
+    <div class="screen__bar"><i></i><i></i><i></i><span>${esc(p.cover ? t(p.cover.label) : p.liveLabel)}</span></div>
+    ${shotView(p)}
+  </div>`;
+
+const metaLine = (p, i) => `
+  <p class="proj__meta">
+    ${i != null ? `<span class="proj__idx">${String(i + 1).padStart(2, "0")}</span>` : ""}
+    <span>${esc(t(p.kind))}</span>
+    ${p.brand ? `<span class="badge">● ${ui("brand")}</span>` : ""}
+  </p>`;
+
+function projectCard(p, i) {
+  const c = caseOf(p);
+  const href = c ? detailsHref(p) : p.live || p.repo;
+  const ext = c ? "" : ' target="_blank" rel="noopener"';
   return `
-  <article class="proj ${p.wide ? "proj--wide" : ""} reveal">
-    <a class="proj__shot" href="${p.live || p.repo}" target="_blank" rel="noopener" aria-label="${esc(name)}">
-      <div class="screen">
-        <div class="screen__bar"><i></i><i></i><i></i><span>${esc(label)}</span></div>
-        ${view}
-      </div>
-    </a>
+  <article class="proj reveal">
+    <a class="proj__shot" href="${href}"${ext} aria-label="${esc(t(p.name))}">${screen(p)}</a>
     <div class="proj__body">
-      <p class="proj__meta">
-        <span class="proj__idx">${String(i + 1).padStart(2, "0")}</span>
-        <span>${esc(t(p.kind))}</span>
-        ${p.brand ? `<span class="badge">● ${ui("brand")}</span>` : ""}
-      </p>
-      <h3 class="proj__name">${esc(name)}</h3>
-      <p class="proj__desc">${esc(t(p.desc))}</p>
-      ${stackLine(p.stack)}
-      ${links(p)}
+      ${metaLine(p, i)}
+      <h3 class="proj__name">${esc(t(p.name))}</h3>
+      <p class="proj__desc">${esc(t(c ? c.teaser : p.desc))}</p>
+      <div class="links">
+        ${c ? `<a class="link link--more" href="${detailsHref(p)}">${ui("more.btn")} <span aria-hidden="true">→</span></a>` : ""}
+        ${p.live ? `<a class="link ${c ? "" : "link--live"}" href="${p.live}" target="_blank" rel="noopener">${ui("site")} ${svg("arrow", 14, 2.4)}</a>` : ""}
+        ${p.repo ? `<a class="link" href="${p.repo}" target="_blank" rel="noopener">${svg("github", 14)} ${ui("code")}</a>` : ""}
+      </div>
     </div>
   </article>`;
 }
 
 const moreRow = (p) => `
-  <li class="row reveal">
-    <span class="row__name">${esc(t(p.name))}</span>
-    <span class="row__kind">${esc(t(p.kind))}</span>
-    <span class="row__desc">${esc(t(p.desc))}</span>
-    ${links(p)}
+  <li class="mini reveal">
+    ${caseOf(p) ? `<a class="mini__name" href="${detailsHref(p)}">${esc(t(p.name))}</a>` : `<span class="mini__name">${esc(t(p.name))}</span>`}
+    <span class="mini__kind">${esc(t(p.kind))}</span>
+    <span class="mini__links">
+      ${caseOf(p) ? `<a class="mini__more" href="${detailsHref(p)}">${ui("more.btn")} →</a>` : ""}
+      ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${ui("site")} ↗</a>` : ""}
+      ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
+    </span>
   </li>`;
 
 /* ---------------------------------------------------------- render */
@@ -649,6 +728,7 @@ function applyUI() {
 }
 
 function render() {
+  if (PAGE === "project") return renderProject();
   const d = DATA[role];
   const isDev = role === "dev";
   document.body.dataset.role = role;
@@ -678,7 +758,7 @@ function render() {
   if (isDev) {
     work += `<div class="projects">${d.featured.map(projectCard).join("")}</div>`;
     work += `<h3 class="subhead reveal">${ui("more")} <span>— ${ui("more.sub")}</span></h3>`;
-    work += `<ul class="rows">${d.more.map(moreRow).join("")}</ul>`;
+    work += `<ul class="minis">${d.more.map(moreRow).join("")}</ul>`;
     const a = d.approach;
     work += `
       <div class="approach reveal">
@@ -700,7 +780,6 @@ function render() {
           <p class="service__kind">${esc(t(s.kind))}</p>
           <h3 class="service__name">${esc(t(s.name))}</h3>
           <p class="service__desc">${esc(t(s.desc))}</p>
-          ${stackLine(s.stack)}
         </div>
       </li>`
       )
@@ -710,7 +789,8 @@ function render() {
   }
   $('[data-bind="work"]').innerHTML = work;
 
-  $('[data-bind="crosslink"]').innerHTML = `
+  $('[data-bind="crosslink"]').hidden = isDev;
+  $('[data-bind="crosslink"]').innerHTML = isDev ? "" : `
     <div>
       <h3 class="crosslink__title">${esc(t(d.crosslink.title))}</h3>
       <p class="crosslink__text">${esc(t(d.crosslink.text))}</p>
@@ -721,28 +801,33 @@ function render() {
     .map(
       (e) => `
       <li class="tl ${e.brand ? "tl--brand" : ""} reveal">
-        <div class="tl__meta">
-          <span class="tl__date">${esc(t(e.date) || ui("parallel"))}</span>
-          <span class="tl__org">${esc(t(e.org))}</span>
-          ${e.brand ? `<a class="badge" href="https://www.codov.uz" target="_blank" rel="noopener">● codov.uz</a>` : ""}
-        </div>
-        <div class="tl__body">
-          <h3 class="tl__title">${esc(t(e.title))}</h3>
+        <details>
+          <summary>
+            <span class="tl__date">${esc(t(e.date) || ui("parallel"))}</span>
+            <span class="tl__title">${esc(t(e.title))}</span>
+            <span class="tl__org">${esc(t(e.org))}</span>
+            <span class="tl__toggle" aria-hidden="true"></span>
+          </summary>
           <ul class="tl__points">${t(e.points).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-        </div>
+        </details>
       </li>`
     )
     .join("");
 
-  $('[data-bind="skills"]').innerHTML = d.skills
-    .map(
-      (g) => `
-      <div class="skill reveal">
-        <h3 class="skill__name">${esc(t(g.group))}<sup>${g.items.length}</sup></h3>
-        <ul class="pills">${g.items.map((x) => `<li>${esc(t(x))}</li>`).join("")}</ul>
-      </div>`
-    )
-    .join("");
+  $('[data-bind="teach"]').innerHTML = TEACH.map(
+    (x) => `<li class="teach__item reveal"><span class="teach__date">${esc(t(x.date))}</span><h3>${esc(t(x.org))}</h3><p>${esc(t(x.text))}</p></li>`
+  ).join("");
+
+  const skillRow = (name, body) => `<div class="skill reveal"><h3 class="skill__name">${name}</h3>${body}</div>`;
+  const pills = (items) => `<ul class="pills">${items.map((x) => `<li>${esc(t(x))}</li>`).join("")}</ul>`;
+  $('[data-bind="skills"]').innerHTML =
+    d.skills.map((g) => skillRow(esc(t(g.group)), pills(g.items))).join("") +
+    skillRow(ui("langs.title"), pills([
+      `${ui("langs.uz")} — ${ui("langs.native").toLowerCase()}`,
+      `${ui("langs.ru")} — C1`,
+      `${ui("langs.en")} — B2`,
+    ])) +
+    skillRow(ui("edu.title"), `<p class="skill__text"><b>${ui("edu.p1")}</b> · ${ui("edu.d1")} <span>(${ui("edu.y1")})</span><br>${ui("edu.p2")} · ${ui("edu.d2")} <span>(2023 — 2025)</span></p>`);
 
   $$(".switch__btn").forEach((b) => {
     const on = b.dataset.role === role;
@@ -753,6 +838,95 @@ function render() {
   startRotator(t(d.rotator));
   observeReveals();
   countUp();
+}
+
+/* ---------------------------------------------------------- project page */
+function renderProject() {
+  document.body.dataset.role = "dev";
+  applyUI();
+  const list = DATA.dev.featured.concat(DATA.dev.more).filter((p) => caseOf(p));
+  const idx = list.findIndex((p) => p.slug === params.get("id"));
+  if (idx < 0) return location.replace("index.html#work");
+  const p = list[idx];
+  const c = caseOf(p);
+  const next = list[(idx + 1) % list.length];
+  document.title = `${t(p.name)} — ${ui("name.full")}`;
+
+  const block = (n, key, body) => `
+    <section class="cs__row reveal">
+      <h2 class="cs__label"><span>0${n}</span>${ui("case." + key)}</h2>
+      <div class="cs__body">${body}</div>
+    </section>`;
+
+  const arch = `
+    <div class="arch">
+      <div class="arch__stack">
+        ${c.layers
+          .map((l) => `<div class="arch__layer"><span class="arch__name">${esc(t(l.name))}</span><code>${esc(l.tech)}</code><small>${esc(t(l.note))}</small></div>`)
+          .join('<i class="arch__arrow" aria-hidden="true">↓</i>')}
+      </div>
+      <div class="arch__side">
+        <span class="arch__link" aria-hidden="true">↔</span>
+        <div class="arch__layer arch__layer--side"><span class="arch__name">${esc(t(c.side.name))}</span><code>${esc(c.side.tech)}</code><small>${esc(t(c.side.note))}</small></div>
+      </div>
+    </div>
+    <p class="arch__infra"><b>${ui("case.infra")}</b>${esc(t(c.infra))}</p>`;
+
+  $('[data-bind="project"]').innerHTML = `
+    <header class="ph container">
+      <a class="back" href="index.html?lang=${lang}#work"><span aria-hidden="true">←</span> ${ui("back")}</a>
+      <div class="ph__grid">
+        <div class="ph__text reveal">
+          ${metaLine(p)}
+          <h1 class="ph__title">${esc(t(p.name))}</h1>
+          <p class="ph__lead">${esc(t(p.desc))}</p>
+          ${links(p)}
+        </div>
+        <div class="ph__shot reveal">${screen(p)}</div>
+      </div>
+    </header>
+
+    <div class="cs container">
+      ${block(1, "problem", `<p class="cs__big">${esc(t(c.problem))}</p>`)}
+      ${block(2, "solution", `<p>${esc(t(c.solution))}</p>`)}
+      ${block(3, "features", `<ul class="feat">${c.features.map((f) => `<li>${esc(t(f))}</li>`).join("")}</ul>`)}
+      ${block(4, "arch", arch)}
+      ${block(5, "stack", `<ul class="pills">${p.stack.map((x) => `<li>${esc(t(x))}</li>`).join("")}</ul>`)}
+      ${block(6, "role", `<p>${esc(t(c.role))}</p>`)}
+    </div>
+
+    <div class="container">
+      <a class="next reveal" href="${detailsHref(next)}">
+        <span class="next__label">${ui("next")}</span>
+        <span class="next__name">${esc(t(next.name))} <i aria-hidden="true">→</i></span>
+      </a>
+      <div class="crosslink reveal">
+        <div>
+          <h3 class="crosslink__title">${ui("proj.cta.title")}</h3>
+          <p class="crosslink__text">${ui("proj.cta.text")}</p>
+        </div>
+        <a class="btn btn--ink" href="index.html?lang=${lang}#contact">${ui("nav.cta")} ${svg("arrow", 16, 2.4)}</a>
+      </div>
+    </div>`;
+  fitTitle();
+  observeReveals();
+}
+
+/* shrink a long project name so its longest word fits the column */
+function fitTitle() {
+  const h = $(".ph__title");
+  if (!h) return;
+  h.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollWidth > h.clientWidth + 1 && size > 28) {
+    size -= 2;
+    h.style.fontSize = size + "px";
+  }
+}
+if (PAGE === "project") {
+  let fitTimer;
+  addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitle, 100); });
+  if (document.fonts) document.fonts.ready.then(fitTitle);
 }
 
 /* ---------------------------------------------------------- rotator */
@@ -771,6 +945,7 @@ function startRotator(words) {
 /* ---------------------------------------------------------- switch glider */
 function moveGlider() {
   const sw = $(".switch");
+  if (!sw) return;
   const a = $(".switch__btn.is-active", sw);
   const g = $(".switch__glider", sw);
   if (!a || !g) return;
@@ -816,7 +991,7 @@ function countUp() {
 /* ---------------------------------------------------------- state changes */
 function syncURL() {
   const url = new URL(location.href);
-  if (role === "dev") url.searchParams.delete("role"); // главная страница — профиль программиста
+  if (role === "dev" || PAGE === "project") url.searchParams.delete("role"); // главная страница — профиль программиста
   else url.searchParams.set("role", role);
   url.searchParams.set("lang", lang);
   history.replaceState(null, "", url);
@@ -853,6 +1028,7 @@ function toggleTheme() {
 
 /* ---------------------------------------------------------- init */
 document.documentElement.classList.add("no-anim");
+try { localStorage.setItem("lang", lang); } catch (e) {}
 render();
 if (document.documentElement.dataset.theme === "dark") $('meta[name="theme-color"]').setAttribute("content", "#0e0e10");
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("no-anim")));
